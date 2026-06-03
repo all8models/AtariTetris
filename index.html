@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATARI TETRIS</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <canvas id="gameCanvas" width="300" height="600" aria-label="테트리스 게임 보드"></canvas>
+    <aside class="sidebar">
+      <section class="score-panel">
+        <h2>Score</h2>
+        <div id="score">0</div>
+      </section>
+      <section class="level-panel">
+        <h2>Level</h2>
+        <div id="level">1</div>
+      </section>
+      <section class="next-panel">
+        <h2>Next</h2>
+        <canvas id="nextCanvas" width="80" height="80" aria-label="다음 블록"/></canvas>
+      </section>
+      <section class="difficulty-panel">
+        <h2>Difficulty</h2>
+        <select id="difficultySelect">
+          <option value="easy">하 (Low)</option>
+          <option value="medium" selected>중 (Medium)</option>
+          <option value="hard">상 (High)</option>
+        </select>
+      </section>
+      <section class="controls">
+        <button id="startBtn">Start</button>
+        <button id="pauseBtn">Pause</button>
+      </section>
+    </aside>
+  </div>
+  <div id="gameOverOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-content">
+      <h1>Game Over</h1>
+      <p>Final Score: <span id="finalScore"></span></p>
+      <button id="restartBtn">Restart</button>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
